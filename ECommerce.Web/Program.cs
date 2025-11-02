@@ -8,6 +8,7 @@ using ECommerce.Services.MappingProfiles;
 using ECommerce.Services_Abstraction;
 using ECommerce.Web.Extentions;
 using Microsoft.EntityFrameworkCore;
+using System.Reflection;
 
 namespace ECommerce.Web
 {
@@ -31,9 +32,17 @@ namespace ECommerce.Web
             });
             builder.Services.AddScoped<IDataInitializer, DataInitializer>();
             builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
-            builder.Services.AddAutoMapper(X => X.AddProfile<ProductProfile>());
-            builder.Services.AddScoped<IProductService, ProductService>();
 
+
+            //builder.Services.AddAutoMapper(X => X.AddProfile<ProductProfile>());
+            //// Valid For Only Development And Testing Not For Production
+            //builder.Services.AddAutoMapper(X => X.LicenseKey = "<LICENSE_KEY>", typeof(ProductProfile).Assembly);
+
+            builder.Services.AddAutoMapper(typeof(ServiceAssemblyPublic).Assembly); 
+
+
+            builder.Services.AddScoped<IProductService, ProductService>();
+            builder.Services.AddTransient<ProductPictureUrlResolver>();
             #endregion
 
             var app = builder.Build();
@@ -64,7 +73,7 @@ namespace ECommerce.Web
 
             #endregion
 
- 
+
             #region Configure The HTTP requests Pipeline
 
             // Configure the HTTP request pipeline.
@@ -73,8 +82,10 @@ namespace ECommerce.Web
                 app.UseSwagger();
                 app.UseSwaggerUI();
             }
-
             app.UseHttpsRedirection();
+
+            app.UseStaticFiles();
+            app.UseAuthorization();
 
             app.MapControllers();
 
