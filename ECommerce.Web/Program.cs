@@ -1,5 +1,8 @@
 
+using ECommerce.Domain.Contracts;
+using ECommerce.Persistence.Data.DataSeed;
 using ECommerce.Persistence.Data.DbContexts;
+using ECommerce.Web.Extentions;
 using Microsoft.EntityFrameworkCore;
 
 namespace ECommerce.Web
@@ -22,10 +25,38 @@ namespace ECommerce.Web
             {
                 opt.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
             });
+            builder.Services.AddScoped<IDataInitializer, DataInitializer>();
 
             #endregion
 
             var app = builder.Build();
+
+            #region Data Seed
+
+            //var Scope = app.Services.CreateScope();
+            //var DbContext = Scope.ServiceProvider.GetRequiredService<StoreDbContext>();
+            //if(DbContext.Database.GetPendingMigrations().Any())
+            //{
+            //    DbContext.Database.Migrate();
+            //}
+
+            //// Or
+            //app.MigrateDataBase();
+
+            ////var DataInitializerService = Scope.ServiceProvider.GetRequiredService<IDataInitializer>();
+
+            ////DataInitializerService.Initialize();
+
+            //// Or
+            //app.SeedDatabase();
+
+            // Or By Return WebApplication To Chain The Methods
+            app.MigrateDataBase().SeedDatabase();
+
+
+
+            #endregion
+
 
             #region Configure The HTTP requests Pipeline
 
