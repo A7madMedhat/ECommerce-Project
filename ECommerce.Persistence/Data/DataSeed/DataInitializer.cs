@@ -60,9 +60,10 @@ namespace ECommerce.Persistence.Data.DataSeed
 
         private async Task SeedDataFromJsonAsync<T,TKey>(string fileName , DbSet<T> dbset) where T : BaseEntity<TKey>
         {
+            // D:\Route_Aliaa_Tarek\Eng Aliaa Tarek\08 Web API\Project\ECommerce Solution\ECommerce.Persistence\Data\DataSeed\JSONFiles\brands.json
             // D:\Route_Aliaa_Tarek\Eng Aliaa Tarek\08 Web API\Project\ECommerce Solution\ECommerce.Persistence\Data\DataSeed\JSON Files\brands.json
 
-            var FilePath = @"..\ECommerce Solution\ECommerce.Persistence\Data\DataSeed\JSONFiles\"+fileName;
+            var FilePath = @"..\ECommerce.Persistence\Data\DataSeed\JSONFiles\"+fileName;
             if(!File.Exists(FilePath)) throw new FileNotFoundException($"File {fileName} Is not Found");
             
             try
