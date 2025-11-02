@@ -2,6 +2,8 @@
 using ECommerce.Domain.Contracts;
 using ECommerce.Persistence.Data.DataSeed;
 using ECommerce.Persistence.Data.DbContexts;
+using ECommerce.Persistence.Repositories;
+using ECommerce.Services.MappingProfiles;
 using ECommerce.Web.Extentions;
 using Microsoft.EntityFrameworkCore;
 
@@ -26,6 +28,8 @@ namespace ECommerce.Web
                 opt.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
             });
             builder.Services.AddScoped<IDataInitializer, DataInitializer>();
+            builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+            builder.Services.AddAutoMapper(X => X.AddProfile<ProductProfile>());
 
             #endregion
 
