@@ -9,7 +9,7 @@ namespace ECommerce.Web
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -33,9 +33,9 @@ namespace ECommerce.Web
 
             #region Data Seed
 
-            //var Scope = app.Services.CreateScope();
+            //using var Scope = app.Services.CreateScope();
             //var DbContext = Scope.ServiceProvider.GetRequiredService<StoreDbContext>();
-            //if(DbContext.Database.GetPendingMigrations().Any())
+            //if (DbContext.Database.GetPendingMigrations().Any())
             //{
             //    DbContext.Database.Migrate();
             //}
@@ -50,14 +50,14 @@ namespace ECommerce.Web
             //// Or
             //app.SeedDatabase();
 
-            // Or By Return WebApplication To Chain The Methods
-            app.MigrateDataBase().SeedDatabase();
+            //// Or By Return WebApplication To Chain The Methods
 
-
+            await app.MigrateDataBaseAsync();
+            await app.SeedDatabaseAsync();
 
             #endregion
 
-
+ 
             #region Configure The HTTP requests Pipeline
 
             // Configure the HTTP request pipeline.
@@ -73,7 +73,7 @@ namespace ECommerce.Web
 
             #endregion
 
-            app.Run();
+            await app.RunAsync();
         }
     }
 }

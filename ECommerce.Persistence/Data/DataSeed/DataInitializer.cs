@@ -20,34 +20,34 @@ namespace ECommerce.Persistence.Data.DataSeed
         {
             dbContext = _dbContext;
         }
-        public void Initialize()
+        public async Task InitializeAsync()
         {
             try
             {
-                var HasProducts = dbContext.Products.Any();
-                var HasBrands = dbContext.ProductBrands.Any();
-                var HasTypes = dbContext.ProductTypes.Any();
+                var HasProducts = await dbContext.Products.AnyAsync();
+                var HasBrands = await dbContext.ProductBrands.AnyAsync();
+                var HasTypes = await dbContext.ProductTypes.AnyAsync();
 
                 if (HasProducts && HasBrands && HasTypes) return;
 
                 // Brands + Types First Then Products
                 if(!HasBrands)
                 {
-                    SeedDataFromJson<ProductBrand,int>("brands.json",dbContext.ProductBrands);
+                    await SeedDataFromJsonAsync<ProductBrand,int>("brands.json",dbContext.ProductBrands);
                 }
-                if(!HasTypes)5
+                if(!HasTypes)
                 {
-                    SeedDataFromJson<ProductType,int>("types.json",dbContext.ProductTypes);
+                    await SeedDataFromJsonAsync<ProductType,int>("types.json",dbContext.ProductTypes);
                 }
 
-                dbContext.SaveChanges();
+                await dbContext.SaveChangesAsync();
 
                 if (!HasProducts)
                 {
-                    SeedDataFromJson<Product,int>("products.json",dbContext.Products);
+                    await SeedDataFromJsonAsync<Product,int>("products.json",dbContext.Products);
                 }
 
-                dbContext.SaveChanges();
+                await dbContext.SaveChangesAsync();
 
             }
             catch(Exception ex)
@@ -58,7 +58,7 @@ namespace ECommerce.Persistence.Data.DataSeed
 
         }
 
-        private void SeedDataFromJson<T,TKey>(string fileName , DbSet<T> dbset) where T : BaseEntity<TKey>
+        private async Task SeedDataFromJsonAsync<T,TKey>(string fileName , DbSet<T> dbset) where T : BaseEntity<TKey>
         {
             // D:\Route_Aliaa_Tarek\Eng Aliaa Tarek\08 Web API\Project\ECommerce Solution\ECommerce.Persistence\Data\DataSeed\JSON Files\brands.json
 
@@ -72,14 +72,14 @@ namespace ECommerce.Persistence.Data.DataSeed
 
                 using var DataStream = File.OpenRead(FilePath);
 
-                var data = JsonSerializer.Deserialize<List<T>>(DataStream , new JsonSerializerOptions()
+                var data = await JsonSerializer.DeserializeAsync<List<T>>(DataStream , new JsonSerializerOptions()
                     {
                         PropertyNameCaseInsensitive = true
                     });
 
                 if (data is not null)
                 {
-                    dbset.AddRange(data);
+                    await dbset.AddRangeAsync(data);
                 }
 
             }

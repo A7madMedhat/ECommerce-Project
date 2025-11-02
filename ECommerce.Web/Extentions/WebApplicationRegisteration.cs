@@ -6,23 +6,25 @@ namespace ECommerce.Web.Extentions
 {
     public static class WebApplicationRegisteration
     {
-        public static WebApplication MigrateDataBase(this WebApplication app)
+        public async static Task<WebApplication> MigrateDataBaseAsync(this WebApplication app)
         {
-            using var scope = app.Services.CreateScope();
+            await using var scope = app.Services.CreateAsyncScope();
             var dbContext = scope.ServiceProvider.GetRequiredService<StoreDbContext>();
-            if (dbContext.Database.GetPendingMigrations().Any())
+            //if (dbContext.Database.GetPendingMigrationsAsync().Result.Any())
+
+            var Pending = await dbContext.Database.GetPendingMigrationsAsync();
+            if (Pending.Any())
             {
-                dbContext.Database.Migrate();
+                await dbContext.Database.MigrateAsync();
             }
             return app;
         }   
 
-        public static WebApplication SeedDatabase(this WebApplication app)
+        public async static Task<WebApplication> SeedDatabaseAsync(this WebApplication app)
         {
-            using var scope = app.Services.CreateScope();
-            var dbContext = scope.ServiceProvider.GetRequiredService<StoreDbContext>();
+            await using var scope = app.Services.CreateAsyncScope();
             var dataInitializer = scope.ServiceProvider.GetRequiredService<IDataInitializer>();
-            dataInitializer.Initialize();
+            await dataInitializer.InitializeAsync();
             return app;
         }
     }
