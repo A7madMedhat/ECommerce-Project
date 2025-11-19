@@ -46,7 +46,10 @@ namespace ECommerce.Persistence.Repositories
 
         public async Task<IEnumerable<TEntity>> GetAllAsync() => await dbContext.Set<TEntity>().ToListAsync();
 
-
+        public async Task<IEnumerable<TEntity>> GetAllAsync(ISpecifications<TEntity, TKey> specifications)
+        {
+            return await SpecificationsEvaluator.CreateQuery(dbContext.Set<TEntity>(), specifications).ToListAsync();
+        }
         public async Task<TEntity?> GetByIdAsync(TKey id) => await dbContext.Set<TEntity>().FindAsync(id);
 
         public void Remove(TEntity entity) => dbContext.Set<TEntity>().Remove(entity);

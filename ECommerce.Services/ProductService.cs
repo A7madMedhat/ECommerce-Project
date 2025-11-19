@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using ECommerce.Domain.Contracts;
 using ECommerce.Domain.Entities.ProductModule;
+using ECommerce.Services.Specifications;
 using ECommerce.Services_Abstraction;
 using ECommerce.Shared.DTOs.ProductDTOs;
 using System;
@@ -30,7 +31,8 @@ namespace ECommerce.Services
 
         public async Task<IEnumerable<ProductDTO>> GetAllProductsAsync()
         {
-            var products = await unitOfWork.GetRepository<Product, int>().GetAllAsync();
+            var Spec = new ProductsWithTypeAndBrandSpecification();
+            var products = await unitOfWork.GetRepository<Product, int>().GetAllAsync(Spec);
             return mapper.Map<IEnumerable<ProductDTO>>(products);
         }
 

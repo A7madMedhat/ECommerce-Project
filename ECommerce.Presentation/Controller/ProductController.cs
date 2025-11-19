@@ -21,7 +21,7 @@ namespace ECommerce.Presentation.Controller
         }
 
         [HttpGet]
-        // GET : BaseUrl/api/Products
+        // GET : BaseUrl/api/Product
         public async Task<ActionResult<IEnumerable<ProductDTO>>> GetAllProducts()
         {
             var products = await productService.GetAllProductsAsync();
