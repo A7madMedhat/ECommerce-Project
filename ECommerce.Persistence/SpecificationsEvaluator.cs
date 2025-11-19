@@ -26,6 +26,14 @@ namespace ECommerce.Persistence
                     Query = specifications.IncludeExpressions.Aggregate(Query,
                                                           (curr, IncludeExp) => curr.Include(IncludeExp));
                 }
+                if(specifications.OrderBy is not null)
+                {
+                    Query = Query.OrderBy(specifications.OrderBy);
+                }
+                if(specifications.OrderByDesc is not null)
+                {
+                    Query = Query.OrderByDescending(specifications.OrderByDesc);
+                }
             }
             return Query;
         }

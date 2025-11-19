@@ -20,11 +20,30 @@ namespace ECommerce.Services.Specifications
         // Ctor To Get All Products
         public ProductsWithTypeAndBrandSpecification(ProductQueryParams queryParams) :
             base(P => (!queryParams.BrandId.HasValue || P.BrandId == queryParams.BrandId.Value)
-                                  && (!queryParams.TypeId.HasValue || P.TypeId == queryParams.TypeId.Value) 
+                                  && (!queryParams.TypeId.HasValue || P.TypeId == queryParams.TypeId.Value)
             && (string.IsNullOrEmpty(queryParams.Search) || P.Name.ToLower().Contains(queryParams.Search.ToLower())))
         {
             AddInclude(P => P.ProductType);
             AddInclude(P => P.ProductBrand);
+
+            switch (queryParams.Sort)
+            {
+                case ProductSortingOptions.NameAsc:
+                    AddOrderBy(p => p.Name);
+                    break;
+                case ProductSortingOptions.NamDesc:
+                    AddOrderByDesc(p => p.Name);
+                    break;
+                case ProductSortingOptions.PriceAsc:
+                    AddOrderBy(p => p.Price);
+                    break;
+                case ProductSortingOptions.PriceDesc:
+                    AddOrderByDesc(p => p.Price);
+                    break;
+                default:
+                    AddOrderBy(P => P.Id);
+                    break;
+            }
         }
     }
 }

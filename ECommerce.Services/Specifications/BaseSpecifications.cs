@@ -11,6 +11,8 @@ namespace ECommerce.Services.Specifications
 {
     internal abstract class BaseSpecifications<TEntity, TKey> : ISpecifications<TEntity, TKey> where TEntity : BaseEntity<TKey>
     {
+
+        #region Criteria
         public Expression<Func<TEntity, bool>> Criteria { get; }
 
         protected BaseSpecifications(Expression<Func<TEntity, bool>> Criteriaexpression)
@@ -18,11 +20,35 @@ namespace ECommerce.Services.Specifications
             Criteria = Criteriaexpression;
         }
 
+        #endregion
+
+        #region Includes
+
         public ICollection<Expression<Func<TEntity, object>>> IncludeExpressions { get; } = [];
 
         protected void AddInclude(Expression<Func<TEntity, object>> includeExpression)
         {
             IncludeExpressions.Add(includeExpression);
         }
+
+        #endregion
+
+        #region Sorting
+
+        public Expression<Func<TEntity, object>> OrderBy { get; private set; }
+
+        public Expression<Func<TEntity, object>> OrderByDesc { get; private set; }
+
+        protected void AddOrderBy(Expression<Func<TEntity, object>> orderByExpression)
+        {
+            OrderBy = orderByExpression;
+        }
+        protected void AddOrderByDesc(Expression<Func<TEntity, object>> orderByDescExpression)
+        {
+            OrderByDesc = orderByDescExpression;
+        }
+
+
+        #endregion
     }
 }
