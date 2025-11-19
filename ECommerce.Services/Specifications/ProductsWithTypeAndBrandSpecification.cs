@@ -44,6 +44,8 @@ namespace ECommerce.Services.Specifications
                     AddOrderBy(P => P.Id);
                     break;
             }
+
+            ApplyPagination(queryParams.PageIndex, queryParams.PageSize);
         }
     }
 }

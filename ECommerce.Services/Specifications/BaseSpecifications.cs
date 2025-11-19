@@ -50,5 +50,24 @@ namespace ECommerce.Services.Specifications
 
 
         #endregion
+
+        #region Pagination
+
+        public int Skip { get; private set; }
+
+        public int Take { get; private set; }
+
+        public bool IsPaginated { get; private set; }
+
+        protected void ApplyPagination(int pageIndex, int pageSize)
+        {
+            IsPaginated = true;
+            Take = pageSize;
+            Skip = (pageIndex - 1) * pageSize;
+        }
+
+
+        #endregion
+
     }
 }
