@@ -3,6 +3,7 @@ using ECommerce.Domain.Contracts;
 using ECommerce.Domain.Entities.ProductModule;
 using ECommerce.Services.Specifications;
 using ECommerce.Services_Abstraction;
+using ECommerce.Shared;
 using ECommerce.Shared.DTOs.ProductDTOs;
 using System;
 using System.Collections.Generic;
@@ -29,9 +30,9 @@ namespace ECommerce.Services
             return mapper.Map<IEnumerable<BrandDTO>>(Brands);
         }
 
-        public async Task<IEnumerable<ProductDTO>> GetAllProductsAsync(int? brandId , int? typeId)
+        public async Task<IEnumerable<ProductDTO>> GetAllProductsAsync(ProductQueryParams queryParams)
         {
-            var Spec = new ProductsWithTypeAndBrandSpecification(brandId , typeId);
+            var Spec = new ProductsWithTypeAndBrandSpecification(queryParams);
             var products = await unitOfWork.GetRepository<Product, int>().GetAllAsync(Spec);
             return mapper.Map<IEnumerable<ProductDTO>>(products);
         }
