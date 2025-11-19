@@ -61,5 +61,12 @@ namespace ECommerce.Persistence.Repositories
         public void Remove(TEntity entity) => dbContext.Set<TEntity>().Remove(entity);
 
         public void Update(TEntity entity) => dbContext.Set<TEntity>().Update(entity);
+
+        public async Task<int> CountAsync(ISpecifications<TEntity, TKey> specifications)
+        {
+            return await SpecificationsEvaluator.CreateQuery(dbContext.Set<TEntity>(), specifications)
+                .CountAsync();
+        }
+
     }
 }

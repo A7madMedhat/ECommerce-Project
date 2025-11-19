@@ -36,7 +36,9 @@ namespace ECommerce.Services
             var products = await unitOfWork.GetRepository<Product, int>().GetAllAsync(Spec);
             var DataToReturn =  mapper.Map<IEnumerable<ProductDTO>>(products);
             var CountOfReturnedData = DataToReturn.Count();
-            return new PaginatedResult<ProductDTO>(queryParams.PageIndex , CountOfReturnedData , 0 , DataToReturn);
+            var CountSpec = new ProductCountSpecification(queryParams);
+            var CountOfAllProducts = await unitOfWork.GetRepository<Product, int>().CountAsync(CountSpec);
+            return new PaginatedResult<ProductDTO>(queryParams.PageIndex , CountOfReturnedData , CountOfAllProducts, DataToReturn);
         }
 
         public async Task<IEnumerable<TypeDTO>> GetAllTypesAsync()
