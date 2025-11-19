@@ -23,7 +23,7 @@ namespace ECommerce.Presentation.Controller
 
         [HttpGet]
         // GET : BaseUrl/api/Products
-        public async Task<ActionResult<IEnumerable<ProductDTO>>> GetAllProducts([FromQuery] ProductQueryParams queryParams)
+        public async Task<ActionResult<PaginatedResult<ProductDTO>>> GetAllProducts([FromQuery] ProductQueryParams queryParams)
         {
             var products = await productService.GetAllProductsAsync(queryParams);
             return Ok(products);

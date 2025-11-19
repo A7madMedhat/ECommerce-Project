@@ -30,11 +30,13 @@ namespace ECommerce.Services
             return mapper.Map<IEnumerable<BrandDTO>>(Brands);
         }
 
-        public async Task<IEnumerable<ProductDTO>> GetAllProductsAsync(ProductQueryParams queryParams)
+        public async Task<PaginatedResult<ProductDTO>> GetAllProductsAsync(ProductQueryParams queryParams)
         {
             var Spec = new ProductsWithTypeAndBrandSpecification(queryParams);
             var products = await unitOfWork.GetRepository<Product, int>().GetAllAsync(Spec);
-            return mapper.Map<IEnumerable<ProductDTO>>(products);
+            var DataToReturn =  mapper.Map<IEnumerable<ProductDTO>>(products);
+            var CountOfReturnedData = DataToReturn.Count();
+            return new PaginatedResult<ProductDTO>(queryParams.PageIndex , CountOfReturnedData , 0 , DataToReturn);
         }
 
         public async Task<IEnumerable<TypeDTO>> GetAllTypesAsync()
