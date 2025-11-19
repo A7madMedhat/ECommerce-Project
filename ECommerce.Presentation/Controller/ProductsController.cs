@@ -11,20 +11,20 @@ namespace ECommerce.Presentation.Controller
 {
     [ApiController]
     [Route("api/[controller]")]
-    public class ProductController : ControllerBase
+    public class ProductsController : ControllerBase
     {
         private readonly IProductService productService;
 
-        public ProductController(IProductService _productService)
+        public ProductsController(IProductService _productService)
         {
             productService = _productService;
         }
 
         [HttpGet]
-        // GET : BaseUrl/api/Product
-        public async Task<ActionResult<IEnumerable<ProductDTO>>> GetAllProducts()
+        // GET : BaseUrl/api/Products
+        public async Task<ActionResult<IEnumerable<ProductDTO>>> GetAllProducts(int? brandId , int? typeId)
         {
-            var products = await productService.GetAllProductsAsync();
+            var products = await productService.GetAllProductsAsync(brandId , typeId);
             return Ok(products);
         }
 

@@ -29,9 +29,9 @@ namespace ECommerce.Services
             return mapper.Map<IEnumerable<BrandDTO>>(Brands);
         }
 
-        public async Task<IEnumerable<ProductDTO>> GetAllProductsAsync()
+        public async Task<IEnumerable<ProductDTO>> GetAllProductsAsync(int? brandId , int? typeId)
         {
-            var Spec = new ProductsWithTypeAndBrandSpecification();
+            var Spec = new ProductsWithTypeAndBrandSpecification(brandId , typeId);
             var products = await unitOfWork.GetRepository<Product, int>().GetAllAsync(Spec);
             return mapper.Map<IEnumerable<ProductDTO>>(products);
         }

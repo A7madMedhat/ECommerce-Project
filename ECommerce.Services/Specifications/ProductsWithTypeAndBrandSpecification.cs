@@ -10,14 +10,16 @@ namespace ECommerce.Services.Specifications
     internal class ProductsWithTypeAndBrandSpecification : BaseSpecifications<Product, int>
     {
         // Ctor To Get Product By Id
-        public ProductsWithTypeAndBrandSpecification(int id) : base(P=>P.Id == id)
+        public ProductsWithTypeAndBrandSpecification(int id) : base(P => P.Id == id)
         {
             AddInclude(P => P.ProductType);
             AddInclude(P => P.ProductBrand);
         }
 
         // Ctor To Get All Products
-        public ProductsWithTypeAndBrandSpecification() : base(null!)
+        public ProductsWithTypeAndBrandSpecification(int? brandId, int? typeId) :
+            base(P => (!brandId.HasValue || P.BrandId == brandId.Value)
+                                  && (!typeId.HasValue || P.TypeId == typeId.Value))
         {
             AddInclude(P => P.ProductType);
             AddInclude(P => P.ProductBrand);
