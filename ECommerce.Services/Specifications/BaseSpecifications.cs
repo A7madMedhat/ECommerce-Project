@@ -11,6 +11,13 @@ namespace ECommerce.Services.Specifications
 {
     internal abstract class BaseSpecifications<TEntity, TKey> : ISpecifications<TEntity, TKey> where TEntity : BaseEntity<TKey>
     {
+        public Expression<Func<TEntity, bool>> Criteria { get; }
+
+        protected BaseSpecifications(Expression<Func<TEntity, bool>> Criteriaexpression)
+        {
+            Criteria = Criteriaexpression;
+        }
+
         public ICollection<Expression<Func<TEntity, object>>> IncludeExpressions { get; } = [];
 
         protected void AddInclude(Expression<Func<TEntity, object>> includeExpression)

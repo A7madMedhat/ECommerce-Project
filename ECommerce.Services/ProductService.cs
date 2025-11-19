@@ -44,7 +44,8 @@ namespace ECommerce.Services
 
         public async Task<ProductDTO> GetProductByIdAsync(int id)
         {
-            var product = await unitOfWork.GetRepository<Product, int>().GetByIdAsync(id);
+            var Spec = new ProductsWithTypeAndBrandSpecification(id);
+            var product = await unitOfWork.GetRepository<Product, int>().GetByIdAsync(Spec);
             return mapper.Map<ProductDTO>(product);
         }
     }
