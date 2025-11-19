@@ -19,9 +19,7 @@ namespace ECommerce.Services.Specifications
 
         // Ctor To Get All Products
         public ProductsWithTypeAndBrandSpecification(ProductQueryParams queryParams) :
-            base(P => (!queryParams.BrandId.HasValue || P.BrandId == queryParams.BrandId.Value)
-                                  && (!queryParams.TypeId.HasValue || P.TypeId == queryParams.TypeId.Value)
-            && (string.IsNullOrEmpty(queryParams.Search) || P.Name.ToLower().Contains(queryParams.Search.ToLower())))
+            base(ProductSpecificationsHelper.GetProductCriteria(queryParams))
         {
             AddInclude(P => P.ProductType);
             AddInclude(P => P.ProductBrand);
