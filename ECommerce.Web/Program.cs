@@ -8,6 +8,7 @@ using ECommerce.Services.MappingProfiles;
 using ECommerce.Services_Abstraction;
 using ECommerce.Web.Extentions;
 using Microsoft.EntityFrameworkCore;
+using StackExchange.Redis;
 using System.Reflection;
 
 namespace ECommerce.Web
@@ -39,10 +40,12 @@ namespace ECommerce.Web
             //builder.Services.AddAutoMapper(X => X.LicenseKey = "<LICENSE_KEY>", typeof(ProductProfile).Assembly);
 
             builder.Services.AddAutoMapper(typeof(ServiceAssemblyPublic).Assembly); 
-
-
-            builder.Services.AddScoped<IProductService, ProductService>();
             builder.Services.AddTransient<ProductPictureUrlResolver>();
+            builder.Services.AddScoped<IProductService, ProductService>();
+            builder.Services.AddSingleton<IConnectionMultiplexer>(SP =>
+            {
+                return ConnectionMultiplexer.Connect(builder.Configuration.GetConnectionString("RedisConnection")!);
+            });
             #endregion
 
             var app = builder.Build();

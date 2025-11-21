@@ -12,3 +12,4 @@ namespace ECommerce.Domain.Entities.BasketModule
         public ICollection<BasketItem> Items { get; set; } = [];
     }
 }
+ 
