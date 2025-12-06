@@ -22,6 +22,7 @@ namespace ECommerce.Presentation.Controller
         }
 
         [HttpGet]
+        [RedisCashe]
         // GET : BaseUrl/api/Products
         public async Task<ActionResult<PaginatedResult<ProductDTO>>> GetAllProducts([FromQuery] ProductQueryParams queryParams)
         {
