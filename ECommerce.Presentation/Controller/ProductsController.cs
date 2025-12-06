@@ -1,4 +1,5 @@
-﻿using ECommerce.Services_Abstraction;
+﻿using ECommerce.Presentation.Attributes;
+using ECommerce.Services_Abstraction;
 using ECommerce.Shared;
 using ECommerce.Shared.DTOs.ProductDTOs;
 using Microsoft.AspNetCore.Mvc;
@@ -22,7 +23,7 @@ namespace ECommerce.Presentation.Controller
         }
 
         [HttpGet]
-        [RedisCashe]
+        [RedisCache]
         // GET : BaseUrl/api/Products
         public async Task<ActionResult<PaginatedResult<ProductDTO>>> GetAllProducts([FromQuery] ProductQueryParams queryParams)
         {
