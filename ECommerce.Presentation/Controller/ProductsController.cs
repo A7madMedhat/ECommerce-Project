@@ -36,12 +36,12 @@ namespace ECommerce.Presentation.Controller
         public async Task<ActionResult<ProductDTO>> GetProduct(int id)
         {
             var product = await productService.GetProductByIdAsync(id);
-            if (product == null)
+            if (product is null)
             {
-                return NotFound();
+                return NotFound($"Product With Id = {id} Not Found");
             }
             return Ok(product);
-        }
+        }  
 
 
         [HttpGet("types")]

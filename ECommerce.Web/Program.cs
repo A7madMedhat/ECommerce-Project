@@ -6,6 +6,7 @@ using ECommerce.Persistence.Repositories;
 using ECommerce.Services;
 using ECommerce.Services.MappingProfiles;
 using ECommerce.Services_Abstraction;
+using ECommerce.Web.CustomMiddleWares;
 using ECommerce.Web.Extentions;
 using Microsoft.EntityFrameworkCore;
 using StackExchange.Redis;
@@ -39,7 +40,7 @@ namespace ECommerce.Web
             //// Valid For Only Development And Testing Not For Production
             //builder.Services.AddAutoMapper(X => X.LicenseKey = "<LICENSE_KEY>", typeof(ProductProfile).Assembly);
 
-            builder.Services.AddAutoMapper(typeof(ServiceAssemblyPublic).Assembly); 
+            builder.Services.AddAutoMapper(typeof(ServiceAssemblyPublic).Assembly);
             builder.Services.AddTransient<ProductPictureUrlResolver>();
             builder.Services.AddScoped<IProductService, ProductService>();
             builder.Services.AddSingleton<IConnectionMultiplexer>(SP =>
@@ -82,6 +83,27 @@ namespace ECommerce.Web
 
 
             #region Configure The HTTP requests Pipeline
+
+            //app.Use(async (Context, Next) =>
+            //{
+            //    try
+            //    {
+            //        await Next.Invoke(Context);
+            //    }
+            //    catch (Exception ex)
+            //    {
+            //        Console.WriteLine(value: ex.Message);
+            //        Context.Response.StatusCode = StatusCodes.Status500InternalServerError; 
+            //        await Context.Response.WriteAsJsonAsync(new
+            //        {
+            //            StatusCode = StatusCodes.Status500InternalServerError,
+            //            Error = ex.Message
+            //        });
+            //    }
+            //});
+
+            app.UseMiddleware<ExceptionHandlerMiddleware>();
+
 
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
