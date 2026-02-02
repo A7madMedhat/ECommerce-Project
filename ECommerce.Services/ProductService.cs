@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using ECommerce.Domain.Contracts;
 using ECommerce.Domain.Entities.ProductModule;
+using ECommerce.Services.Exceptions;
 using ECommerce.Services.Specifications;
 using ECommerce.Services_Abstraction;
 using ECommerce.Shared;

@@ -17,7 +17,7 @@ namespace ECommerce.Web.Factories
                 Status = StatusCodes.Status400BadRequest ,
                 Extensions = { { "Errors" , Errors} }
             };
-            return new BadRequestObjectResult(Errors);
+            return new BadRequestObjectResult(Problem);
 
         }       
     }
