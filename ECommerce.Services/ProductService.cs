@@ -52,6 +52,8 @@ namespace ECommerce.Services
         {
             var Spec = new ProductsWithTypeAndBrandSpecification(id);
             var product = await unitOfWork.GetRepository<Product, int>().GetByIdAsync(Spec);
+            if (product is null)
+                throw new ProductNotFoundException(id);
             return mapper.Map<ProductDTO>(product);
         }
     }

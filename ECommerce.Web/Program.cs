@@ -8,6 +8,8 @@ using ECommerce.Services.MappingProfiles;
 using ECommerce.Services_Abstraction;
 using ECommerce.Web.CustomMiddleWares;
 using ECommerce.Web.Extentions;
+using ECommerce.Web.Factories;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using StackExchange.Redis;
 using System.Reflection;
@@ -51,6 +53,20 @@ namespace ECommerce.Web
             builder.Services.AddScoped<IBasketService, BasketService>();
             builder.Services.AddScoped<ICacheRepository, CacheRepository>();
             builder.Services.AddScoped<ICacheService, CacheService>();
+            //////////
+            ///
+            /// Errors : {
+            ///         "Sort" : [ "The Sort field   is required." ],
+            /// }
+            builder.Services.Configure<ApiBehaviorOptions>(options =>
+            {
+                options.InvalidModelStateResponseFactory = ApiResponseFactory.GenerateApiValidationResponse;
+                
+            });
+
+
+
+
             #endregion
 
             var app = builder.Build();

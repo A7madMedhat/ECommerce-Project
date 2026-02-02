@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using ECommerce.Domain.Contracts;
 using ECommerce.Domain.Entities.BasketModule;
+using ECommerce.Services.Exceptions;
 using ECommerce.Services_Abstraction;
 using ECommerce.Shared.DTOs.BasketDTOS;
 using System;
@@ -33,6 +34,8 @@ namespace ECommerce.Services
         public async Task<BasketDTO> GetBasketAsync(string id)
         {
             var Basket = await basketRepository.GetBasketAsync(id);
+            if(Basket is null)
+                throw new BasketNotFoundException(id);
             return mapper.Map<BasketDTO>(Basket);
         }
     }

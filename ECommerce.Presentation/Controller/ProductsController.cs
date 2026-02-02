@@ -2,6 +2,7 @@
 using ECommerce.Services_Abstraction;
 using ECommerce.Shared;
 using ECommerce.Shared.DTOs.ProductDTOs;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using System;
 using System.Collections.Generic;
@@ -36,9 +37,15 @@ namespace ECommerce.Presentation.Controller
         public async Task<ActionResult<ProductDTO>> GetProduct(int id)
         {
             var product = await productService.GetProductByIdAsync(id);
+
             if (product is null)
             {
-                return NotFound($"Product With Id = {id} Not Found");
+                return NotFound(new ProblemDetails()
+                {
+                    Title = "Product Not Found",
+                    Detail = $"Product with id {id} was not found.",
+                    Status = StatusCodes.Status404NotFound,
+                });
             }
             return Ok(product);
         }  
