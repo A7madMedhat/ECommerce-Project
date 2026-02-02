@@ -55,6 +55,7 @@ namespace ECommerce.Web
             builder.Services.AddScoped<ICacheService, CacheService>();
             //////////
             ///
+            /// Handle Bad Request
             /// Errors : {
             ///         "Sort" : [ "The Sort field   is required." ],
             /// }
