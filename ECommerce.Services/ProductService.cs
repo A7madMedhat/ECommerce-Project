@@ -5,6 +5,7 @@ using ECommerce.Services.Exceptions;
 using ECommerce.Services.Specifications;
 using ECommerce.Services_Abstraction;
 using ECommerce.Shared;
+using ECommerce.Shared.CommonResult;
 using ECommerce.Shared.DTOs.ProductDTOs;
 using System;
 using System.Collections.Generic;
@@ -49,13 +50,16 @@ namespace ECommerce.Services
             return mapper.Map<IEnumerable<TypeDTO>>(types);
         }
 
-        public async Task<ProductDTO> GetProductByIdAsync(int id)
+        public async Task<Result<ProductDTO>> GetProductByIdAsync(int id)
         {
             var Spec = new ProductsWithTypeAndBrandSpecification(id);
             var product = await unitOfWork.GetRepository<Product, int>().GetByIdAsync(Spec);
             if (product is null)
-                throw new ProductNotFoundException(id);
+                return Error.NotFound("Product.NotFound", $"The Product With {id} Is Not Found");
             return mapper.Map<ProductDTO>(product);
+
+            // Implicit Casting To Result<ProductDTO>.Fail Or Result<ProductDTO>.OK
+
         }
     }
 }

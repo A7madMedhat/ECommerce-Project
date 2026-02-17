@@ -12,9 +12,7 @@ using System.Threading.Tasks;
 
 namespace ECommerce.Presentation.Controller
 {
-    [ApiController]
-    [Route("api/[controller]")]
-    public class ProductsController : ControllerBase
+    public class ProductsController : APIBaseController
     {
         private readonly IProductService productService;
 
@@ -37,18 +35,8 @@ namespace ECommerce.Presentation.Controller
         public async Task<ActionResult<ProductDTO>> GetProduct(int id)
         {
             var product = await productService.GetProductByIdAsync(id);
-
-            if (product is null)
-            {
-                return NotFound(new ProblemDetails()
-                {
-                    Title = "Product Not Found",
-                    Detail = $"Product with id {id} was not found.",
-                    Status = StatusCodes.Status404NotFound,
-                });
-            }
-            return Ok(product);
-        }  
+            return HandleResult<ProductDTO>(product);
+        }
 
 
         [HttpGet("types")]
@@ -70,4 +58,3 @@ namespace ECommerce.Presentation.Controller
 
     }
 }
- 

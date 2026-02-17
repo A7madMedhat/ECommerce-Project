@@ -47,7 +47,7 @@ namespace ECommerce.Web.CustomMiddleWares
 
         private static async Task HandelNotFoundEndPointAsync(HttpContext context)
         {
-            if (context.Response.StatusCode == StatusCodes.Status404NotFound)
+            if (context.Response.StatusCode == StatusCodes.Status404NotFound && !context.Response.HasStarted)
             {
                 var Response = new ProblemDetails()
                 {
